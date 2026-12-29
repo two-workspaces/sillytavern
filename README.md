@@ -6,7 +6,7 @@
 
 ## About Hosting SillyTavern
 
-One service, the official SillyTavern image, with a volume over its data directory: characters, chats, settings, presets, backgrounds and uploads all survive redeploys.
+One service, the official SillyTavern 1.20.2 image with a security-patched Node.js, with a volume over its data directory: characters, chats, settings, presets, backgrounds and uploads all survive redeploys.
 
 SillyTavern opened to the internet without protection is an open door to your API keys, so this template turns on SillyTavern's password login before anyone can reach it. The username is `admin` and the password is generated when you deploy. Every page and API call needs it.
 
@@ -43,7 +43,7 @@ SillyTavern opened to the internet without protection is an open door to your AP
 
 Notes and limits:
 
-- Five wrong passwords in a minute lock that visitor out for the rest of the minute.
+- Repeated wrong passwords lock that visitor out for up to a minute. SillyTavern counts them per Railway edge node, so it can take more than five.
 - Extensions installed from the UI live on the volume and survive redeploys. A new SillyTavern release may need updated extensions.
 - Each template update pins a newer SillyTavern release. Back up the volume (Railway backups) before updating.
 
